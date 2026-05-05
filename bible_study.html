@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1c1814">
+<title>Through the Bible</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231c1814'/%3E%3Ctext x='50' y='62' font-family='Georgia,serif' font-size='44' font-style='italic' text-anchor='middle' fill='%23d4a957'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1c1814;
+  --ink-soft: #2d2620;
+  --parchment: #f6f0e3;
+  --parchment-warm: #ede4d0;
+  --gold: #b08d2e;
+  --gold-soft: #d4a957;
+  --burgundy: #6b2737;
+  --rule: #c9bfa8;
+  --muted: #6b6353;
+  --shadow: 0 1px 3px rgba(28,24,20,0.08), 0 4px 12px rgba(28,24,20,0.04);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--parchment);
+  background-image:
+    radial-gradient(ellipse at top, rgba(176,141,46,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom, rgba(107,39,55,0.04) 0%, transparent 60%);
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 24px 18px 100px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  font-size: 15px;
+}
+.serif { font-family: "Cormorant Garamond", Georgia, serif; }
+
+/* ==================== HEADER ==================== */
+.app-header {
+  text-align: center;
+  margin-bottom: 28px;
+  position: relative;
+}
+.app-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+  font-weight: 500;
+}
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+.ornament-line { flex: 0 0 40px; height: 1px; background: var(--rule); }
+.ornament-dot { width: 4px; height: 4px; background: var(--gold); border-radius: 50%; }
+.date-line {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 10px;
+  font-style: italic;
+}
+
+/* ==================== TAB NAV ==================== */
+.tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+.tab {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 12px 8px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-weight: 500;
+}
+.tab.active {
+  color: var(--ink);
+  border-bottom-color: var(--gold);
+}
+
+/* ==================== CHAPTER HERO ==================== */
+.chapter-hero {
+  background: linear-gradient(180deg, #fbf6e8 0%, #f6f0e3 100%);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 32px 22px;
+  margin-bottom: 22px;
+  text-align: center;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+.chapter-hero::before, .chapter-hero::after {
+  content: "";
+  position: absolute;
+  top: 12px; bottom: 12px;
+  width: 1px;
+  background: var(--gold);
+  opacity: 0.4;
+}
+.chapter-hero::before { left: 12px; }
+.chapter-hero::after { right: 12px; }
+.kicker {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.chapter-name {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 44px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 4px 0 8px;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+.chapter-subtitle {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+.chapter-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+.chapter-meta span:not(:last-child)::after {
+  content: "·";
+  margin-left: 14px;
+  color: var(--gold);
+}
+.status-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--gold-soft);
+  color: var(--ink);
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 12px;
+}
+.status-pill.in-progress { background: #e8d4a3; }
+.status-pill.fresh { background: var(--parchment-warm); border: 1px solid var(--rule); }
+
+.progress-bar {
+  height: 2px;
+  background: var(--parchment-warm);
+  border-radius: 1px;
+  margin-top: 16px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--gold);
+  transition: width 0.6s ease;
+}
+
+/* ==================== SECTIONS ==================== */
+.section {
+  background: #fbf8ee;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 20px 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.section-num {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--gold);
+  font-style: italic;
+  line-height: 1;
+}
+.section-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+.section-hint {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+  margin-left: auto;
+}
+
+/* ==================== BUTTONS ==================== */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 13px 16px;
+  background: var(--ink);
+  color: var(--parchment);
+  border: none;
+  border-radius: 3px;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  margin-bottom: 8px;
+  transition: transform 0.1s, opacity 0.2s;
+}
+.btn:active { transform: scale(0.98); opacity: 0.9; }
+.btn-gold {
+  background: var(--gold);
+  color: #fff;
+}
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 8px;
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.btn-row .btn { margin-bottom: 0; flex: 1; }
+
+/* ==================== VIDEO TIMESTAMP ==================== */
+.timestamp-card {
+  background: rgba(176,141,46,0.08);
+  border: 1px dashed var(--gold);
+  border-radius: 3px;
+  padding: 12px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.timestamp-card.has-mark {
+  background: rgba(176,141,46,0.12);
+  border-style: solid;
+}
+.timestamp-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.timestamp-input {
+  flex: 1;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 8px 10px;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+}
+.resume-banner {
+  background: var(--burgundy);
+  color: var(--parchment);
+  padding: 10px 14px;
+  border-radius: 3px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==================== QUIZ ==================== */
+.quiz-q {
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--parchment-warm);
+}
+.quiz-q:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+.q-label {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  color: var(--gold);
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.q-text {
+  font-size: 15px;
+  color: var(--ink);
+  margin: 0 0 10px;
+  line-height: 1.55;
+}
+.answer-input {
+  width: 100%;
+  background: #fdfbf4;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 10px 12px;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  min-height: 70px;
+  resize: vertical;
+  line-height: 1.5;
+}
+.answer-input:focus { outline: none; border-color: var(--gold); }
+.reveal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 12px;
+}
+.reveal-status {
+  color: var(--muted);
+  font-style: italic;
+}
+.reveal-status.ready { color: var(--gold); }
+.reveal-btn {
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 14px;
+  padding: 4px 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+}
+.reveal-btn:disabled {
+  color: var(--rule);
+  cursor: not-allowed;
+  text-decoration: none;
+}
+.suggested-answer {
+  display: none;
+  margin-top: 10px;
+  padding: 12px;
+  background: var(--parchment-warm);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 3px 3px 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 16px;
+}
+.suggested-answer.visible { display: block; }
+.suggested-answer::before {
+  content: "Suggested";
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+/* ==================== REFLECTION & PRAYER ==================== */
+.prompt {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  margin-bottom: 12px;
+  padding-left: 12px;
+  border-left: 2px solid var(--gold);
+}
+.prayer-section {
+  background: linear-gradient(180deg, #f9f1de 0%, #f6ecd3 100%);
+}
+.prayer-focus {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--burgundy);
+  margin: 4px 0 10px;
+  letter-spacing: -0.3px;
+}
+.prayer-body {
+  font-size: 15px;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+.guided-prayer {
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 14px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin-top: 12px;
+}
+.guided-prayer-toggle {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--gold);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+  user-select: none;
+  margin-top: 6px;
+  display: inline-block;
+}
+.prayer-journal {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+.prayer-journal label {
+  display: block;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+/* ==================== VERSE ==================== */
+.verse-block {
+  text-align: center;
+  padding: 18px 8px;
+}
+.verse-quote-mark {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 60px;
+  line-height: 0.5;
+  color: var(--gold);
+  display: block;
+  margin-top: 8px;
+}
+.verse-text {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 22px;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.4;
+  margin: 14px 16px;
+  font-weight: 500;
+}
+.verse-ref {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 14px;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+/* ==================== COMPLETE ==================== */
+.complete-block {
+  margin-top: 28px;
+  padding: 22px 18px;
+  background: var(--ink);
+  color: var(--parchment);
+  border-radius: 3px;
+  text-align: center;
+}
+.complete-block .btn {
+  background: var(--gold);
+  color: #fff;
+  margin-top: 14px;
+}
+.complete-stats {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 14px;
+  font-style: italic;
+  color: rgba(246,240,227,0.7);
+  margin-top: 8px;
+}
+.streak-display {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+  margin-top: 6px;
+}
+.streak-display strong { color: var(--gold-soft); font-weight: 600; }
+.next-up {
+  margin-top: 14px;
+  font-size: 13px;
+  color: rgba(246,240,227,0.6);
+  font-style: italic;
+}
+
+/* ==================== HISTORY VIEW ==================== */
+.history-list { padding: 0; }
+.history-item {
+  background: #fbf8ee;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.history-item:active { border-color: var(--gold); }
+.history-chapter {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+.history-date {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.history-snippet {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 8px;
+  font-style: italic;
+  line-height: 1.5;
+  border-left: 2px solid var(--rule);
+  padding-left: 10px;
+}
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 16px;
+}
+
+/* ==================== SETTINGS ==================== */
+.settings-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--parchment-warm);
+}
+.settings-row:last-child { border-bottom: none; }
+.settings-label {
+  font-size: 14px;
+  color: var(--ink);
+}
+.settings-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.json-input {
+  width: 100%;
+  min-height: 200px;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  background: #fdfbf4;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 10px;
+  color: var(--ink);
+  resize: vertical;
+}
+.danger { color: var(--burgundy); }
+
+/* ==================== TOAST ==================== */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(120px);
+  background: var(--ink);
+  color: var(--parchment);
+  padding: 12px 22px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  box-shadow: 0 8px 24px rgba(28,24,20,0.25);
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+  z-index: 1000;
+  max-width: 90%;
+  text-align: center;
+}
+.toast.visible { transform: translateX(-50%) translateY(0); }
+
+/* ==================== HIDDEN VIEWS ==================== */
+.view { display: none; }
+.view.active { display: block; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <p class="app-title">Through the Bible</p>
+  <div class="ornament">
+    <span class="ornament-line"></span>
+    <span class="ornament-dot"></span>
+    <span class="ornament-line"></span>
+  </div>
+  <div class="date-line" id="todayDate"></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-view="today">Today</button>
+  <button class="tab" data-view="history">History</button>
+  <button class="tab" data-view="settings">Settings</button>
+</nav>
+
+<!-- ==================== TODAY VIEW ==================== -->
+<div class="view active" id="view-today">
+
+<div id="resumeBanner"></div>
+
+<div class="chapter-hero">
+  <div class="kicker" id="kicker">Begin here</div>
+  <h2 class="chapter-name serif" id="chapterName">Genesis 4</h2>
+  <div class="chapter-subtitle" id="chapterSubtitle"></div>
+  <div class="chapter-meta">
+    <span id="chapterPosition"></span>
+    <span id="streakInline"></span>
+  </div>
+  <div id="statusPillContainer"></div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <span class="section-num serif">i</span>
+    <h3 class="section-title">Watch & Take Notes</h3>
+  </div>
+  <a href="#" class="btn btn-gold" id="videoLink" target="_blank" rel="noopener">Open Pastor Paul's Teaching</a>
+  <div class="btn-row">
+    <a href="https://www.onenote.com/notebooks" class="btn btn-outline" target="_blank" rel="noopener">OneNote</a>
+    <button class="btn btn-outline" id="bibleAppBtn">Read Chapter</button>
+  </div>
+  <div class="timestamp-card" id="timestampCard">
+    <div style="margin-bottom:8px;color:var(--muted);">If you can't finish in one sitting, save where you stopped:</div>
+    <div class="timestamp-row">
+      <input type="text" class="timestamp-input" id="timestampInput" placeholder="e.g. 18:42 or 'second point'">
+      <button class="btn" style="width:auto;padding:8px 14px;margin:0;" id="saveTimestamp">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <span class="section-num serif">ii</span>
+    <h3 class="section-title">Comprehension</h3>
+    <span class="section-hint">Wrestle first, then check</span>
+  </div>
+  <div id="quizContainer"></div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <span class="section-num serif">iii</span>
+    <h3 class="section-title">Reflection</h3>
+  </div>
+  <p class="prompt" id="reflectionPrompt"></p>
+  <textarea class="answer-input" id="reflectionAnswer" placeholder="Sit with this. Write what comes." style="min-height:110px;"></textarea>
+</div>
+
+<div class="section prayer-section">
+  <div class="section-header">
+    <span class="section-num serif">iv</span>
+    <h3 class="section-title">Prayer</h3>
+  </div>
+  <div class="prayer-focus serif" id="prayerFocus"></div>
+  <div class="prayer-body" id="prayerBody"></div>
+  <span class="guided-prayer-toggle" id="guidedToggle">Show a guided prayer to begin</span>
+  <div class="guided-prayer" id="guidedPrayer" style="display:none;"></div>
+  <div class="prayer-journal">
+    <label for="prayerJournal">What did you pray? Anything sensed?</label>
+    <textarea class="answer-input" id="prayerJournal" placeholder="A sentence or two is enough." style="min-height:80px;"></textarea>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <span class="section-num serif">v</span>
+    <h3 class="section-title">Verse to Carry</h3>
+  </div>
+  <div class="verse-block">
+    <span class="verse-quote-mark serif">"</span>
+    <div class="verse-text" id="verseText"></div>
+    <div class="verse-ref serif" id="verseRef"></div>
+  </div>
+</div>
+
+<div class="complete-block">
+  <div class="serif" style="font-size:22px;font-style:italic;">Mark today complete</div>
+  <div class="complete-stats" id="completeStats">Saves your progress and moves to the next chapter</div>
+  <button class="btn" id="markCompleteBtn">Mark Chapter Complete</button>
+  <button class="btn btn-ghost" id="continueLaterBtn" style="color:rgba(246,240,227,0.7);">I'm not done yet — save & continue tomorrow</button>
+  <div class="streak-display" id="streakDisplay"></div>
+  <div class="next-up" id="nextUp"></div>
+</div>
+
+</div>
+
+<!-- ==================== HISTORY VIEW ==================== -->
+<div class="view" id="view-history">
+  <div class="section-header" style="margin-bottom:18px;">
+    <span class="section-num serif">·</span>
+    <h3 class="section-title">Chapters Completed</h3>
+  </div>
+  <div id="historyList" class="history-list"></div>
+</div>
+
+<!-- ==================== SETTINGS VIEW ==================== -->
+<div class="view" id="view-settings">
+
+  <div class="section">
+    <div class="section-header"><h3 class="section-title">Your Progress</h3></div>
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">Current chapter</div>
+        <div class="settings-sub" id="currentChapterDisplay"></div>
+      </div>
+      <button class="btn btn-outline" style="width:auto;padding:8px 14px;margin:0;" id="changeChapterBtn">Change</button>
+    </div>
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">Chapters completed</div>
+        <div class="settings-sub" id="completedCountDisplay"></div>
+      </div>
+    </div>
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">Current streak</div>
+        <div class="settings-sub" id="streakSettingsDisplay"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><h3 class="section-title">Backup & Export</h3></div>
+    <p style="font-size:13px;color:var(--muted);margin-top:0;">Your notes live in your browser. Export regularly so you don't lose them.</p>
+    <button class="btn btn-outline" id="exportBtn">Export All Notes (Text File)</button>
+    <button class="btn btn-outline" id="exportJsonBtn" style="margin-top:8px;">Export Full Backup (JSON)</button>
+    <div style="margin-top:14px;">
+      <label class="settings-label">Restore from JSON backup:</label>
+      <input type="file" id="importFile" accept=".json" style="margin-top:6px;font-size:13px;">
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><h3 class="section-title">Add 14 More Chapters</h3></div>
+    <p style="font-size:13px;color:var(--muted);margin-top:0;">Ask Claude: <em>"Prepare the next 14 chapters for my Bible study companion"</em>. Paste the JSON below and tap Apply.</p>
+    <textarea class="json-input" id="jsonImport" placeholder='{ "Genesis 18": { "summary": "...", "quiz": [...], ... } }'></textarea>
+    <button class="btn" id="applyJsonBtn" style="margin-top:8px;">Apply New Content</button>
+    <div style="font-size:12px;color:var(--muted);margin-top:8px;" id="contentStatus"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><h3 class="section-title">Reset</h3></div>
+    <button class="btn btn-outline danger" id="resetBtn">Reset All Data (cannot be undone)</button>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// BIBLE STRUCTURE
+// ============================================================
+const BOOKS = [
+  ["Genesis",50],["Exodus",40],["Leviticus",27],["Numbers",36],
+  ["Deuteronomy",34],["Joshua",24],["Judges",21],["Ruth",4],
+  ["1 Samuel",31],["2 Samuel",24],["1 Kings",22],["2 Kings",25],
+  ["1 Chronicles",29],["2 Chronicles",36],["Ezra",10],["Nehemiah",13],
+  ["Esther",10],["Job",42],["Psalms",150],["Proverbs",31],
+  ["Ecclesiastes",12],["Song of Solomon",8],["Isaiah",66],["Jeremiah",52],
+  ["Lamentations",5],["Ezekiel",48],["Daniel",12],["Hosea",14],
+  ["Joel",3],["Amos",9],["Obadiah",1],["Jonah",4],["Micah",7],
+  ["Nahum",3],["Habakkuk",3],["Zephaniah",3],["Haggai",2],
+  ["Zechariah",14],["Malachi",4],["Matthew",28],["Mark",16],
+  ["Luke",24],["John",21],["Acts",28],["Romans",16],
+  ["1 Corinthians",16],["2 Corinthians",13],["Galatians",6],
+  ["Ephesians",6],["Philippians",4],["Colossians",4],
+  ["1 Thessalonians",5],["2 Thessalonians",3],["1 Timothy",6],
+  ["2 Timothy",4],["Titus",3],["Philemon",1],["Hebrews",13],
+  ["James",5],["1 Peter",5],["2 Peter",3],["1 John",5],
+  ["2 John",1],["3 John",1],["Jude",1],["Revelation",22]
+];
+const ALL_CHAPTERS = [];
+const BOOK_SLUGS = {};
+BOOKS.forEach(([b,c])=>{
+  BOOK_SLUGS[b] = b.toLowerCase().replace(/ /g,"-");
+  for(let i=1;i<=c;i++) ALL_CHAPTERS.push(`${b} ${i}`);
+});
+
+// ============================================================
+// CHAPTER CONTENT — 14 chapters: Genesis 4 through Genesis 17
+// ============================================================
+const DEFAULT_CHAPTER_DATA = {
+  "Genesis 4": {
+    summary: "Cain and Abel — the first murder",
+    quiz: [
+      {q:"Why was Abel's offering accepted and Cain's rejected? Look closely — what does the text actually say?", a:"Hebrews 11:4 tells us Abel offered 'by faith.' Cain brought 'an offering of the fruit of the ground' — generic — while Abel brought 'the firstborn of his flock and of their fat portions' — the best. The issue wasn't sacrifice type but heart posture: Abel gave God his best in faith; Cain gave a religious gesture without it."},
+      {q:"What does God say to Cain in v.7 about sin, and how does that warning still apply today?", a:"'Sin is crouching at the door. Its desire is for you, but you must rule over it.' Sin is personified as a predator waiting to pounce. The warning: when you're angry or wounded, that's the moment sin is most active — and you have a choice to rule it or be ruled by it."},
+      {q:"How does Cain respond when God asks 'Where is your brother?' and what does this reveal?", a:"'Am I my brother's keeper?' He deflects with sarcasm. It reveals a hardened heart — he's already murdered, and now he refuses responsibility. Notice God asks Cain (just like He asked Adam 'Where are you?') — God always invites confession before pronouncing judgment."},
+      {q:"What is the 'mark of Cain' for, and what does it tell us about God's character?", a:"Despite Cain's sin, God protects him from being killed in revenge. The mark is mercy in the middle of judgment. Even with the worst sinner in Scripture so far, God restrains, protects, and gives space. This is grace under judgment — a recurring theme in Scripture."},
+      {q:"At the end of the chapter, what hopeful note appears with the birth of Seth?", a:"'At that time people began to call upon the name of the LORD' (v.26). Two lines have now emerged — Cain's line of self-reliant rebellion, and Seth's line of God-seekers. The story isn't only about decay; God is preserving a remnant who will worship Him."}
+    ],
+    reflection: "God told Cain 'sin is crouching at your door — you must rule over it.' Where is sin currently crouching at your door? What does ruling over it look like this week, practically?",
+    prayer: {
+      focus: "Mastery over sin that is crouching",
+      body: "Cain's tragedy began before he killed Abel — it began when he let resentment fester. Pray today for the Holy Spirit to show you any anger, jealousy, or comparison that is crouching, and ask for the strength to rule over it before it rules you.",
+      guided: "Father, search me and know my heart. Show me if there is anger, jealousy, or unforgiveness crouching at my door. I don't want to be Cain — I want to bring You my best in faith like Abel. Give me a teachable spirit when You correct me, and the strength of Your Spirit to rule over what wants to rule me. In Jesus' name, Amen."
+    },
+    verse: {text:"If you do well, will you not be accepted? And if you do not do well, sin is crouching at the door. Its desire is for you, but you must rule over it.", ref:"Genesis 4:7"}
+  },
+  "Genesis 5": {
+    summary: "The generations of Adam — and Enoch who walked with God",
+    quiz: [
+      {q:"How old was Adam when Seth was born, and how does Genesis 5:3 echo Genesis 1:26-27?", a:"Adam was 130. Genesis 5:3 says Seth was 'in his own likeness, after his image' — the same language used of God creating Adam. The image of God passes through humanity, but now through fallen Adam — meaning we inherit both the dignity of being made in God's image and the brokenness of the Fall."},
+      {q:"What is unique about Enoch's story compared to everyone else listed in this chapter?", a:"Enoch did not die. He 'walked with God, and he was not, for God took him' (v.24). He's one of only two people in Scripture taken to heaven without dying (the other is Elijah)."},
+      {q:"Why does the chapter repeat the phrase 'and he died' so many times?", a:"It hammers home the consequence of the Fall in Genesis 3 — God said 'in the day you eat of it you shall surely die.' Even though these men lived hundreds of years, death reigned. The repetition is intentional theology."},
+      {q:"What's the significance of Methuselah's name and lifespan?", a:"His name is often understood to mean 'when he dies, it shall be sent' (a reference to the flood). He lived 969 years — the longest in Scripture — and died the year of the flood. God's patience is long but not infinite."},
+      {q:"Who is born at the end of this chapter, and why does he matter?", a:"Noah. His father Lamech prophesies that Noah will bring 'comfort' from the curse. He becomes the bridge from old creation to a renewed earth after the flood."}
+    ],
+    reflection: "Enoch 'walked with God' in the middle of a dying world. What does it mean for YOU to walk with God this week — not in a perfect environment, but in your actual one?",
+    prayer: {
+      focus: "A walk with God like Enoch's",
+      body: "Today's chapter is heavy with death — 'and he died' eight times. But Enoch doesn't die; he walks with God so closely that God simply takes him home. Pray today for that kind of intimacy with God in the middle of an ordinary, dying world.",
+      guided: "Father, in a world marked by mortality and decay, I want what Enoch had — to walk so closely with You that my life is defined by Your presence. Teach me to walk with You today: in my work, in my conversations, in the small moments. Let my life be a testimony that You are real and near. In Jesus' name, Amen."
+    },
+    verse: {text:"Enoch walked with God, and he was not, for God took him.", ref:"Genesis 5:24"}
+  },
+  "Genesis 6": {
+    summary: "The wickedness of humanity & Noah's ark",
+    quiz: [
+      {q:"What does it mean that 'the sons of God' took 'daughters of men' as wives, and why is this significant?", a:"Two main views: (1) fallen angels intermarrying with humans, producing the Nephilim, or (2) the godly line of Seth intermarrying with the ungodly line of Cain. Either way, it represents a catastrophic blurring of boundaries God set, leading to the corruption that triggered the flood."},
+      {q:"How does God describe the state of humanity's heart in v.5?", a:"'Every intention of the thoughts of his heart was only evil continually.' Not occasionally evil — continually. This is total depravity in its most concentrated description."},
+      {q:"What does it mean that God 'regretted' or 'was grieved' that He had made humanity (v.6)?", a:"It doesn't mean God was caught off-guard. It's anthropomorphic language showing God's genuine grief — His relational, parental sorrow over what humanity had become. He is not detached from human evil; it pains Him."},
+      {q:"What was different about Noah?", a:"'Noah found favor in the eyes of the LORD' (v.8). He was righteous, blameless in his generation, and walked with God — like Enoch before him. Grace came first ('found favor'), then righteousness flowed from it."},
+      {q:"What does the ark teach us about God's character and salvation?", a:"God provides a specific way of salvation — not many ways. The ark prefigures Christ: one door, one means of rescue from coming judgment. God is both just (judgment is coming) and merciful (He provides a way through)."}
+    ],
+    reflection: "Noah built an ark for 100+ years while preaching righteousness, and only his family was saved. Where in your life is God asking you to obey now even though the 'flood' isn't visible yet?",
+    prayer: {
+      focus: "Walking in obedience when others are not",
+      body: "Noah was alone in his righteousness. Pray today for the courage to walk with God even when the culture around you is moving in the opposite direction — and pray for the people in your life who don't yet know Christ.",
+      guided: "Lord, like Noah I want to find favor in Your eyes. Help me to walk blamelessly in the generation You've placed me in. Give me courage when standing for You feels lonely, and give me compassion for those still outside the ark of Your grace. Use me to point others to Jesus, the only door of salvation. Amen."
+    },
+    verse: {text:"But Noah found favor in the eyes of the LORD.", ref:"Genesis 6:8"}
+  },
+  "Genesis 7": {
+    summary: "The flood begins",
+    quiz: [
+      {q:"How many of each type of animal did Noah take, and why the distinction between clean and unclean?", a:"Seven pairs of clean animals and one pair of unclean (v.2-3). The extras of clean animals were for sacrifice (ch. 8) and food after the flood (ch. 9). This shows the concept of clean/unclean predates the Mosaic Law."},
+      {q:"How old was Noah when the flood came, and how long had he been preparing?", a:"He was 600 years old (v.6). Tradition holds he preached and built for around 100-120 years (based on Genesis 6:3) — a long obedience in an unbelieving generation."},
+      {q:"Who shut the door of the ark?", a:"'And the LORD shut him in' (v.16). Noah didn't shut the door — God did. Salvation is sealed by God, not by human effort. Once God shut the door, no one else could enter."},
+      {q:"How long did the rain fall, and how long did the waters prevail on the earth?", a:"Rain fell for 40 days and 40 nights (v.12). The waters prevailed on the earth 150 days (v.24). The flood was sustained, total judgment."},
+      {q:"What does v.23 tell us about the scope of the flood?", a:"'Only Noah was left, and those who were with him in the ark.' Every breathing thing on dry land outside the ark died. It was complete and global in scope per the text — and a sober reminder that judgment, when it comes, is total."}
+    ],
+    reflection: "God shut the door of the ark — there was a moment when grace was extended, and a moment when it was sealed. What is God inviting you to walk through *today* that you've been postponing?",
+    prayer: {
+      focus: "Responding to God's invitation while the door is open",
+      body: "There was a day the door of the ark was open, and a day it was shut. Pray today for anyone you know who is delaying their response to God — and ask God to show you any area where you've been delaying obedience.",
+      guided: "Father, thank You that the door of grace is still open through Jesus. Don't let me delay. Show me where I'm postponing obedience and give me the strength to walk through today. Bring to mind people I love who haven't yet entered the ark of Your salvation, and use me to speak life to them. In Jesus' name, Amen."
+    },
+    verse: {text:"And the LORD shut him in.", ref:"Genesis 7:16"}
+  },
+  "Genesis 8": {
+    summary: "The waters recede & Noah's altar",
+    quiz: [
+      {q:"What does v.1 say God did, and why is that word significant?", a:"'God remembered Noah.' This doesn't mean God forgot — biblical 'remembering' means God acted on a covenant relationship. The same word appears when God 'remembered' Israel in Egypt. When God remembers His people, deliverance is coming."},
+      {q:"How did Noah test whether the earth was dry?", a:"He sent out a raven (which kept flying), then a dove three times. The dove returned the first time empty, brought back an olive leaf the second time, and didn't return the third time. Noah was patient and discerning — he didn't rush to leave."},
+      {q:"How long was Noah in the ark in total?", a:"Just over a year — about 377 days from when he entered to when he left. Long obedience.  Even when the waters dried, Noah waited for God's command before exiting."},
+      {q:"What's the first thing Noah does when he leaves the ark?", a:"He builds an altar and sacrifices to the LORD (v.20). His first response to deliverance is worship — not rest, not building a house. He gave God the firstfruits of his post-flood life."},
+      {q:"What promise does God make in v.21-22, and how does it shape your view of God?", a:"God promises never again to curse the ground because of man, and to maintain the rhythms of seedtime/harvest, cold/heat, summer/winter, day/night as long as the earth remains. God is a covenant-keeping God who restrains judgment and sustains the world for our sake."}
+    ],
+    reflection: "Noah's first act after deliverance was worship. What recent answer to prayer or deliverance in your life have you not yet properly thanked God for?",
+    prayer: {
+      focus: "A heart that worships before it asks",
+      body: "Pray today with thanksgiving as the foundation. Before you ask for anything new, list three specific things God has already done — and worship Him for them.",
+      guided: "Father, like Noah I want my first instinct after every rescue to be worship. Forgive me for moving past Your goodness too quickly. Today I thank You specifically for [pause and name them]. You are faithful through every season. Help me build altars of remembrance in my life. Amen."
+    },
+    verse: {text:"While the earth remains, seedtime and harvest, cold and heat, summer and winter, day and night, shall not cease.", ref:"Genesis 8:22"}
+  },
+  "Genesis 9": {
+    summary: "God's covenant with Noah & the rainbow",
+    quiz: [
+      {q:"What new permissions and limits did God give regarding food in v.3-4?", a:"He permitted eating meat (previously implied vegetarian in Genesis 1:29) but forbade eating blood. Blood represents life, which belongs to God. This becomes a major theme later — life is in the blood, and atonement requires blood."},
+      {q:"Why does God prescribe the death penalty for murder in v.6, and what's the reasoning?", a:"'For God made man in his own image.' The image of God in humanity is what makes murder uniquely heinous — you're attacking the image-bearer. This verse is foundational to Christian ethics on the sanctity of life."},
+      {q:"What is the sign of the covenant, and who is it primarily for?", a:"The rainbow. Notice: God says 'I will see it and remember' (v.16). The sign is for God to remember His covenant — though we see it too as assurance. The rainbow points upward at God's faithfulness."},
+      {q:"What happened with Noah after the flood, and what does this remind us about even godly people?", a:"Noah got drunk and lay uncovered. Even the most righteous man on earth fell into sin shortly after deliverance. No 'spiritual high' makes us immune. Vigilance is required even after victory."},
+      {q:"How did Noah's three sons respond differently to his shame, and what was the outcome?", a:"Ham saw and told his brothers (mockery). Shem and Japheth walked backward and covered their father with a garment (honor). Noah blessed Shem and Japheth and pronounced a curse on Ham's son Canaan — establishing a pattern that affects nations to come."}
+    ],
+    reflection: "Noah survived the flood but fell to wine. Where are you most vulnerable right after a 'win' — and how can you guard yourself there?",
+    prayer: {
+      focus: "Vigilance after victory",
+      body: "Spiritual high points are often where we're most vulnerable. Pray for sober watchfulness in your life — and pray for any believer you know who is in a season of public success.",
+      guided: "Lord, I see in Noah that even great deliverance doesn't immunize me from sin. Keep me humble after victories. Keep me sober when others are praising me. Cover me with Your Spirit when I am most exposed. Thank You for the rainbow — Your unbreakable promise. Help me trust it. Amen."
+    },
+    verse: {text:"I have set my bow in the cloud, and it shall be a sign of the covenant between me and the earth.", ref:"Genesis 9:13"}
+  },
+  "Genesis 10": {
+    summary: "The Table of Nations",
+    quiz: [
+      {q:"Why is this chapter called 'The Table of Nations,' and what's its purpose?", a:"It traces how Noah's three sons (Shem, Ham, Japheth) became the ancestors of all known peoples after the flood. Its purpose is to show that all humanity comes from one family — there is one human race, one origin, under one God."},
+      {q:"What is significant about Nimrod (v.8-12)?", a:"He is described as 'a mighty hunter before the LORD' and the founder of Babel and Nineveh — both cities that become major enemies of God's people. He represents the rise of empire and human power apart from God."},
+      {q:"What's the relationship between this chapter and Genesis 11 (Tower of Babel)?", a:"Chronologically, Babel happens before nations spread out as described in chapter 10. Chapter 10 gives the result; chapter 11 explains how it happened. This is a Hebrew narrative pattern: state the outcome, then explain."},
+      {q:"How does this chapter set up later biblical history?", a:"Many of these names become major nations God's people interact with — Egypt (Mizraim), Canaan, Philistia, Assyria, Babylon. This is the cast of characters for the rest of the Old Testament."},
+      {q:"What does this chapter teach us about ethnic and racial diversity from a biblical viewpoint?", a:"All peoples descend from Noah, made in God's image. Human diversity is part of God's design — not a problem to be erased but a tapestry to be redeemed. Every nation has a place in God's plan (cf. Revelation 7:9)."}
+    ],
+    reflection: "All peoples come from one family. How does that biblical truth shape how you view people who are very different from you?",
+    prayer: {
+      focus: "God's heart for the nations",
+      body: "Pray today for unreached peoples — those who have not yet heard the gospel. Pick one country or people group and intercede for them by name.",
+      guided: "Father of all nations, You created every people, every language, every tribe. You love what You made. Today I lift up [name a nation/people] — send laborers, open hearts, break strongholds. Make me sensitive to the diversity around me as Your creation, and give me a heart that loves what You love. Amen."
+    },
+    verse: {text:"From these the coastland peoples spread in their lands, each with his own language, by their clans, in their nations.", ref:"Genesis 10:5"}
+  },
+  "Genesis 11": {
+    summary: "The Tower of Babel & the line to Abraham",
+    quiz: [
+      {q:"What was wrong with building the tower? Look closely at v.4.", a:"'Let us make a name for ourselves, lest we be dispersed.' Two sins: (1) self-glorification ('make a name for ourselves' — only God should make our name great, cf. Genesis 12:2), and (2) defying God's command in Genesis 9:1 to fill the earth. They were unified in rebellion."},
+      {q:"Why did God confuse their language?", a:"Not as petty punishment — but to limit human evil. Unified humanity in rebellion would accelerate sin. Confusion of language scattered them and slowed their collective rebellion. Divine mercy disguised as judgment."},
+      {q:"How is Pentecost (Acts 2) the reversal of Babel?", a:"At Babel, God scattered humanity by confusing language. At Pentecost, God's Spirit unites people across languages so each hears the gospel in their own tongue. Babel divides through pride; Pentecost unites through Christ."},
+      {q:"Who is introduced at the end of the chapter, and why is this turning point so significant?", a:"Abram (later Abraham). After ten chapters of decline (Adam → Cain → flood → Babel), God begins His redemptive plan with one man and one family. The whole plan of salvation narrows to one calling before exploding outward through his offspring."},
+      {q:"What's striking about Abram's family background?", a:"They came from Ur of the Chaldeans — pagan country. Joshua 24:2 says Abram's family worshipped other gods. God doesn't call qualified people; He calls people and qualifies them. Grace, not heritage, started the covenant."}
+    ],
+    reflection: "Babel's sin was 'making a name for ourselves.' Where in your life are you tempted to build something for your own name rather than God's?",
+    prayer: {
+      focus: "Tearing down towers of self-glory",
+      body: "Pray for the Spirit to expose any 'tower' you're building — anything done for your name rather than God's. Surrender it before it has to be scattered.",
+      guided: "Father, I confess the towers I build for my own name — in my work, my reputation, even my ministry. Tear down what shouldn't stand. Build instead a life that makes Your name great, not mine. Like Abraham, I want to leave behind everything familiar to follow You into Your purposes. Amen."
+    },
+    verse: {text:"Come, let us make a name for ourselves... Let us go down and confuse their language.", ref:"Genesis 11:4,7"}
+  },
+  "Genesis 12": {
+    summary: "The call of Abram — God's covenant promises",
+    quiz: [
+      {q:"What three commands and three promises does God give Abram in v.1-3?", a:"Commands: Go from your country, your kindred, your father's house. Promises: I will make you a great nation, I will bless you, I will make your name great. Notice — God promises to make Abram's name great, the opposite of Babel where humans tried to do it themselves."},
+      {q:"What's the climactic promise in v.3, and how does the New Testament fulfil it?", a:"'In you all the families of the earth shall be blessed.' Galatians 3:8 calls this the 'gospel preached beforehand to Abraham.' Through Abraham's offspring (Christ), every nation gains access to God's blessing. This is the missionary heart of the Bible."},
+      {q:"How old was Abram when he obeyed, and what does that teach about God's calling?", a:"Seventy-five (v.4). It's never too late to obey God. He calls people in every season. Abram's biggest acts of faith come in his retirement years."},
+      {q:"What was Abram's failure later in this chapter, and why is it included?", a:"In Egypt during famine, he lied that Sarai was his sister to protect himself, putting her in Pharaoh's harem. Scripture doesn't airbrush its heroes. Even faith-giants fail. God remained faithful and rescued the situation despite Abram's fear."},
+      {q:"What's the pattern of Abram's worship in this chapter?", a:"He builds altars at Shechem and Bethel — public markers that 'this place belongs to God now.' He calls on the name of the LORD. Abram doesn't just go where God says; he marks each step with worship."}
+    ],
+    reflection: "Abram left at 75. What 'familiar place' (a habit, comfort, relationship pattern, fear) is God asking you to leave — even now?",
+    prayer: {
+      focus: "Faith to leave the familiar",
+      body: "Pray for the courage to obey when God says 'go' — even when you don't see the destination. Ask Him to show you what you're holding onto that you need to release.",
+      guided: "Father of Abraham, I want the kind of faith that goes when called, even without seeing where. Show me what I'm holding too tightly — the comforts and certainties I've built my security on. I trust that what You're calling me into is greater than what You're calling me out of. Bless me to be a blessing to others. Amen."
+    },
+    verse: {text:"Go from your country and your kindred and your father's house to the land that I will show you. And I will make of you a great nation.", ref:"Genesis 12:1-2"}
+  },
+  "Genesis 13": {
+    summary: "Abram and Lot part ways",
+    quiz: [
+      {q:"What was the cause of the conflict between Abram and Lot's herdsmen?", a:"The land couldn't support both men's flocks — they had grown too prosperous to share space (v.6). Sometimes blessing itself creates new tensions that require wisdom to navigate."},
+      {q:"How did Abram resolve the conflict, and what does it reveal about him?", a:"He gave Lot first choice of the land (v.9). As the elder, Abram had every right to choose first. But he prioritized peace and trusted God's promise over personal advantage. Spiritual maturity often looks like surrendering rights."},
+      {q:"What did Lot choose, and what was the warning sign in his choice?", a:"He chose the well-watered Jordan Valley near Sodom — beautiful, but morally toxic (v.13: 'the men of Sodom were wicked, great sinners against the LORD'). Lot chose by sight, not discernment. Sometimes what looks 'best' has hidden costs."},
+      {q:"What did God say to Abram immediately AFTER Lot left (v.14-17)?", a:"God reaffirmed His promise — all the land Abram could see would be his and his descendants'. When Abram surrendered his rights, God magnified His promise. God often does His best work in us right after we let go of what we thought we needed."},
+      {q:"Where did Abram move and what did he build there?", a:"He moved to Hebron, by the oaks of Mamre, and built another altar (v.18). Wherever Abram dwelt, he built worship. His life was marked by altars — public testimonies of devotion."}
+    ],
+    reflection: "Abram surrendered first choice for the sake of peace. Where in your life is God asking you to release a 'right' so that peace and faith can flourish?",
+    prayer: {
+      focus: "Surrendering rights for the sake of peace",
+      body: "Pray over any relationship where you're holding onto your rights or your way. Ask God for the grace to lay it down and trust Him to be your defender.",
+      guided: "Lord, I'd rather be right than at peace too often. Show me where I'm holding tightly to a position, an entitlement, an outcome — and give me the grace to let it go. You see what's mine. You'll defend what You've promised. Help me, like Abram, to choose peace and trust You with the rest. Amen."
+    },
+    verse: {text:"Is not the whole land before you? Separate yourself from me. If you take the left hand, then I will go to the right.", ref:"Genesis 13:9"}
+  },
+  "Genesis 14": {
+    summary: "Abram rescues Lot & meets Melchizedek",
+    quiz: [
+      {q:"Why did Abram go to war, and what does this reveal about him?", a:"His nephew Lot was captured. Despite their parting, Abram still acted as Lot's protector. Abram had only 318 trained men — and won. This shows physical courage, but also that the man of faith fights for family even when family has made bad choices."},
+      {q:"Who is Melchizedek, and why is he so significant?", a:"King of Salem (likely pre-Jerusalem) and 'priest of God Most High' (v.18). He blesses Abram and receives a tithe from him. Hebrews 7 reveals he prefigures Christ — a priest-king who has no recorded beginning or end. Jesus is a priest 'after the order of Melchizedek.'"},
+      {q:"What did Abram refuse from the king of Sodom, and why?", a:"He refused to take any spoils — 'lest you should say, I have made Abram rich' (v.23). Abram protected God's reputation as his provider. He didn't want a pagan king to claim credit for blessing him."},
+      {q:"What's the first recorded tithe in Scripture, and what was given?", a:"Abram gave Melchizedek 'a tenth of everything' (v.20). Tithing predates the Mosaic Law — it's an act of worship that recognizes everything we have comes from God."},
+      {q:"What lesson does Abram model about money and trust?", a:"He'll fight for family but won't compromise his testimony for wealth. He gives generously to God's representative but refuses gain that would muddy God's glory. His finances are an act of worship and witness."}
+    ],
+    reflection: "Abram refused gain that would compromise his witness. Is there any opportunity in your life right now where the 'reward' might damage your testimony?",
+    prayer: {
+      focus: "A clean witness about provision",
+      body: "Pray that your finances and reputation testify to God's provision — not your hustle. Surrender any source of income or recognition that compromises Christ's name in you.",
+      guided: "God Most High, You are my provider. I don't want any king of Sodom to be able to say he made me rich. Make my finances a clean testimony to Your faithfulness. Help me give like Abram — generously, instinctively, in worship. And teach me to recognize Christ as my Melchizedek — my eternal priest-king. Amen."
+    },
+    verse: {text:"I have lifted my hand to the LORD, God Most High, Possessor of heaven and earth, that I would not take a thread or a sandal strap or anything that is yours.", ref:"Genesis 14:22-23"}
+  },
+  "Genesis 15": {
+    summary: "God's covenant with Abram — credited as righteousness",
+    quiz: [
+      {q:"What does God say to Abram in v.1, and what does that tell us about God's heart toward fearful believers?", a:"'Fear not, Abram, I am your shield; your reward shall be very great.' God meets Abram in his fear — not with rebuke, but with reassurance. God Himself is both the protector AND the reward. Even after a great victory, Abram needed fresh assurance — and God gave it."},
+      {q:"What was Abram's complaint, and how did God respond?", a:"He had no son and his servant would inherit. God took him outside, showed him the stars, and said his offspring would be that numerous (v.5). God answers our doubts with bigger promises, not smaller ones."},
+      {q:"What does v.6 say, and why is this the most important verse in Genesis (and possibly the OT)?", a:"'And he believed the LORD, and he counted it to him as righteousness.' This is the foundation of justification by faith. Paul quotes it in Romans 4 and Galatians 3 to prove that righteousness has always been received by faith, not earned by works."},
+      {q:"What was the strange covenant ceremony in v.9-21?", a:"Abram cut animals in two and a smoking firepot (representing God) passed between the pieces alone. In ancient covenants, BOTH parties walked between, signifying 'may this happen to me if I break the covenant.' God walked alone — meaning HE bound HIMSELF to keep the covenant on Abram's behalf."},
+      {q:"What did God reveal about Abram's descendants in v.13-16?", a:"They would be sojourners and slaves in a foreign land for 400 years (Egypt), but God would judge that nation and bring them out with great possessions. God lets His people see far ahead — even into hardship — because hardship is part of His plan."}
+    ],
+    reflection: "Abram believed God, and it was credited to him as righteousness. Where in your life today are you trying to earn what God wants to give by faith?",
+    prayer: {
+      focus: "Faith credited as righteousness",
+      body: "Rest today in this truth: God doesn't credit our performance as righteousness — He credits faith. Pray with that freedom. Stop performing for what's already yours by trust.",
+      guided: "Father, You don't credit my striving as righteousness — You credit my faith in You. I lay down today every effort to earn what Christ has already secured. I believe You. Like Abram, I look up at the stars of Your promises and I trust You will do what You said. Thank You that You walked through the covenant alone — bearing both sides. Amen."
+    },
+    verse: {text:"And he believed the LORD, and he counted it to him as righteousness.", ref:"Genesis 15:6"}
+  },
+  "Genesis 16": {
+    summary: "Hagar, Ishmael, and a shortcut to God's promise",
+    quiz: [
+      {q:"What was Sarai's plan, and what was the underlying issue with it?", a:"She gave her servant Hagar to Abram so they could have a child through her. Culturally accepted, but spiritually an attempt to fulfill God's promise through human effort and shortcut. They had been waiting 10 years (v.3) and ran out of patience."},
+      {q:"What does this episode teach about waiting on God?", a:"When we get tired of waiting, we manufacture solutions God never authorized — and they create lifelong consequences. Ishmael's lineage and Israel's would clash for thousands of years. Some of our biggest problems come from godly people impatient with God's timing."},
+      {q:"Where did Hagar end up, and who met her there?", a:"In the wilderness by a spring. The angel of the LORD met her — a pre-incarnate appearance of Christ in many interpretations. Even the rejected slave woman is sought out by God. He goes after the overlooked."},
+      {q:"What name does Hagar give God, and why is it precious?", a:"'You are a God of seeing' / 'El Roi' (v.13). She's the first person in Scripture to give God a name. A foreign slave woman, abused and abandoned, discovers that the God of Abraham SEES her. He sees you too."},
+      {q:"What does God promise Hagar about Ishmael?", a:"He would be a great nation, but a wild man whose hand would be against everyone. God doesn't withdraw His goodness from Hagar despite the situation, but the consequences of Sarai's shortcut would echo for generations."}
+    ],
+    reflection: "Where are you tempted right now to take a shortcut on something God has promised? What would it look like to keep waiting in trust?",
+    prayer: {
+      focus: "The God who sees you",
+      body: "Hagar discovered God sees her in her hardest moment. Pray today resting in that. He sees what no one else sees — your private faithfulness, your hidden tears, your overlooked work.",
+      guided: "El Roi — the God who sees me. You see what no one else does. You see the prayers I cry alone. You see the obedience no one notices. You see the wounds that haven't healed. I don't need to manufacture or shortcut what You've promised. Help me wait on You. And like You met Hagar, meet me in my wilderness. Amen."
+    },
+    verse: {text:"You are a God of seeing... Truly here I have seen him who looks after me.", ref:"Genesis 16:13"}
+  },
+  "Genesis 17": {
+    summary: "Covenant of circumcision; new names; Isaac promised",
+    quiz: [
+      {q:"How long after chapter 16 is chapter 17, and what does that gap teach?", a:"Thirteen years (Abram is now 99, was 86 at Ishmael's birth). Thirteen years of silence. Sometimes God lets long stretches pass between His words. Faith is tested most in the silence between promises."},
+      {q:"What new name does God give Abram, and what does it mean?", a:"Abraham — 'father of a multitude.' His name is now a constant prophecy. Every time someone called his name, they declared God's promise over him — even before Isaac was born. God renames us according to who we are becoming, not where we are."},
+      {q:"What is the sign of the covenant, and why circumcision specifically?", a:"Circumcision (v.10-14). It marks the body of every male — a permanent, intimate, generational sign that God has set this people apart. It also marks the very organ through which the promised offspring would come: a sign that the covenant runs through reproduction, generation to generation."},
+      {q:"What does Sarai's name change to, and what does it mean?", a:"Sarah — 'princess.' She, the previously barren and overlooked one, will be the mother of nations and kings. God dignifies her in a culture that defined women by their fertility. Her destiny was royal all along."},
+      {q:"What was Abraham's reaction in v.17, and how did God respond?", a:"He laughed — a mix of joy and disbelief. God didn't rebuke him; instead He named the promised son 'Isaac' meaning 'he laughs.' Even our doubt-laughter, when honestly brought to God, gets folded into His promise."}
+    ],
+    reflection: "God renamed Abram and Sarai before Isaac was born — making them live into their identity by faith. What's a 'new name' (identity in Christ) you need to walk in this week, even before you see the fruit?",
+    prayer: {
+      focus: "Living from your true identity",
+      body: "God renames us in Christ — beloved, chosen, son, daughter, royal priesthood. Pray today living FROM that identity, not striving FOR it.",
+      guided: "Father, like Abraham I am tempted to live by what I see, not what You've named me. Today I receive the name You've given me in Christ. I am beloved. I am chosen. I am Yours. Help me live from that identity today, even before I see the fruit. Even when I laugh in disbelief, fold my laughter into Your promise. Amen."
+    },
+    verse: {text:"No longer shall your name be called Abram, but your name shall be Abraham, for I have made you the father of a multitude of nations.", ref:"Genesis 17:5"}
+  }
+};
+
+// ============================================================
+// STATE MANAGEMENT
+// ============================================================
+const STORAGE_KEY = "bibleStudyState_v2";
+const CONTENT_KEY = "bibleStudyContent_v2";
+
+function defaultState() {
+  return {
+    currentChapterIndex: ALL_CHAPTERS.indexOf("Genesis 4"),
+    completedChapters: {},  // { "Genesis 4": { completedDate: "...", quiz: {...}, reflection: "...", prayer: "...", videoTimestamp: "" } }
+    inProgress: {},  // { "Genesis 4": { videoTimestamp: "12:30", quiz: {...}, reflection: "...", prayer: "..." } }
+    completedDates: [],  // for streak
+    streak: 0,
+    bestStreak: 0,
+    lastCompletedDate: null,
+    revealedAnswers: {},  // { "Genesis 4": [0, 2] }
+    graceUsedThisWeek: 0
+  };
+}
+
+function loadState() {
+  const stored = localStorage.getItem(STORAGE_KEY);
+  if (!stored) return defaultState();
+  try {
+    return Object.assign(defaultState(), JSON.parse(stored));
+  } catch(e) { return defaultState(); }
+}
+
+function saveState(s) { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); }
+
+function loadContent() {
+  const stored = localStorage.getItem(CONTENT_KEY);
+  if (stored) {
+    try { return Object.assign({}, DEFAULT_CHAPTER_DATA, JSON.parse(stored)); }
+    catch(e) { return {...DEFAULT_CHAPTER_DATA}; }
+  }
+  return {...DEFAULT_CHAPTER_DATA};
+}
+
+function saveContent(c) {
+  // Only save user-added content, not defaults
+  const userAdded = {};
+  Object.keys(c).forEach(k => { if (!DEFAULT_CHAPTER_DATA[k]) userAdded[k] = c[k]; });
+  localStorage.setItem(CONTENT_KEY, JSON.stringify(userAdded));
+}
+
+let CHAPTER_DATA = loadContent();
+
+// ============================================================
+// HELPERS
+// ============================================================
+function todayString() { return new Date().toISOString().split("T")[0]; }
+
+function bookSlug(chapter) {
+  const book = chapter.replace(/ \d+$/, "");
+  return BOOK_SLUGS[book];
+}
+
+function showToast(msg, ms=2200) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("visible");
+  setTimeout(()=>t.classList.remove("visible"), ms);
+}
+
+function calcStreak(state) {
+  if (!state.lastCompletedDate) return 0;
+  const today = new Date(todayString());
+  const last = new Date(state.lastCompletedDate);
+  const diffDays = Math.round((today - last) / 86400000);
+  // Allow 1 grace day (you can miss one day without breaking streak)
+  if (diffDays > 2) return 0;
+  return state.streak;
+}
+
+// ============================================================
+// VIEW SWITCHING
+// ============================================================
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    tab.classList.add("active");
+    document.getElementById("view-" + tab.dataset.view).classList.add("active");
+    if (tab.dataset.view === "history") renderHistory();
+    if (tab.dataset.view === "settings") renderSettings();
+  });
+});
+
+// ============================================================
+// MAIN RENDER (TODAY VIEW)
+// ============================================================
+function render() {
+  const state = loadState();
+  const chapter = ALL_CHAPTERS[state.currentChapterIndex];
+  const data = CHAPTER_DATA[chapter];
+  const isInProgress = state.inProgress[chapter] != null;
+
+  // Date
+  document.getElementById("todayDate").textContent =
+    new Date().toLocaleDateString("en-GB", {weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+  // Resume banner if in progress
+  const banner = document.getElementById("resumeBanner");
+  if (isInProgress) {
+    const ts = state.inProgress[chapter].videoTimestamp;
+    banner.innerHTML = `<div class="resume-banner">↻ Resuming ${chapter}${ts ? ` — you stopped at <strong style="margin-left:4px;">${ts}</strong>` : ""}</div>`;
+  } else {
+    banner.innerHTML = "";
+  }
+
+  // Hero
+  document.getElementById("kicker").textContent = isInProgress ? "Continue with" : "Today's chapter";
+  document.getElementById("chapterName").textContent = chapter;
+  document.getElementById("chapterSubtitle").textContent = data ? data.summary : "Content not yet loaded — see Settings";
+  const completedCount = Object.keys(state.completedChapters).length;
+  document.getElementById("chapterPosition").textContent = `Chapter ${state.currentChapterIndex + 1} of ${ALL_CHAPTERS.length}`;
+
+  const streak = calcStreak(state);
+  document.getElementById("streakInline").textContent = streak > 0 ? `${streak}-day streak` : "";
+
+  const pillContainer = document.getElementById("statusPillContainer");
+  if (isInProgress) {
+    pillContainer.innerHTML = '<span class="status-pill in-progress">In progress</span>';
+  } else if (state.completedChapters[chapter]) {
+    pillContainer.innerHTML = '<span class="status-pill">Completed</span>';
+  } else {
+    pillContainer.innerHTML = '<span class="status-pill fresh">Fresh start</span>';
+  }
+
+  document.getElementById("progressFill").style.width =
+    ((completedCount / ALL_CHAPTERS.length) * 100).toFixed(2) + "%";
+
+  // Video link
+  document.getElementById("videoLink").href =
+    `https://www.lifebibleministry.com/through-the-bible/${bookSlug(chapter)}`;
+
+  // Bible reading link
+  document.getElementById("bibleAppBtn").onclick = () => {
+    const ref = chapter.replace(/ /g, "+");
+    window.open(`https://www.biblegateway.com/passage/?search=${ref}&version=ESV`, "_blank");
+  };
+
+  // Timestamp
+  const tsCard = document.getElementById("timestampCard");
+  const tsInput = document.getElementById("timestampInput");
+  const savedTs = (state.inProgress[chapter] && state.inProgress[chapter].videoTimestamp) || "";
+  tsInput.value = savedTs;
+  tsCard.classList.toggle("has-mark", !!savedTs);
+
+  // Quiz
+  const qContainer = document.getElementById("quizContainer");
+  if (data) {
+    const inProg = state.inProgress[chapter] || {};
+    const savedQuiz = inProg.quiz || (state.completedChapters[chapter] && state.completedChapters[chapter].quiz) || {};
+    const revealed = state.revealedAnswers[chapter] || [];
+
+    qContainer.innerHTML = data.quiz.map((item, idx) => {
+      const userAns = savedQuiz[idx] || "";
+      const meetsThreshold = userAns.trim().length >= 10;
+      const isRevealed = revealed.includes(idx);
+      return `
+        <div class="quiz-q">
+          <div class="q-label serif">Question ${["I","II","III","IV","V"][idx] || idx+1}</div>
+          <p class="q-text">${item.q}</p>
+          <textarea class="answer-input quiz-answer" data-idx="${idx}" placeholder="Wrestle with this — even one sentence helps." rows="3">${userAns}</textarea>
+          <div class="reveal-row">
+            <span class="reveal-status ${meetsThreshold ? 'ready' : ''}" id="revealStatus-${idx}">
+              ${meetsThreshold ? '✓ Ready to compare' : 'Type at least a sentence to unlock'}
+            </span>
+            <button class="reveal-btn" data-idx="${idx}" ${meetsThreshold ? '' : 'disabled'}>
+              ${isRevealed ? 'Hide' : 'Show suggested'}
+            </button>
+          </div>
+          <div class="suggested-answer ${isRevealed ? 'visible' : ''}" id="suggested-${idx}">${item.a}</div>
+        </div>
+      `;
+    }).join("");
+
+    document.getElementById("reflectionPrompt").textContent = data.reflection;
+    document.getElementById("reflectionAnswer").value = inProg.reflection || (state.completedChapters[chapter] ? state.completedChapters[chapter].reflection : "") || "";
+    document.getElementById("prayerJournal").value = inProg.prayer || (state.completedChapters[chapter] ? state.completedChapters[chapter].prayer : "") || "";
+
+    document.getElementById("prayerFocus").textContent = data.prayer.focus;
+    document.getElementById("prayerBody").textContent = data.prayer.body;
+    document.getElementById("guidedPrayer").textContent = data.prayer.guided;
+    document.getElementById("verseText").textContent = data.verse.text;
+    document.getElementById("verseRef").textContent = data.verse.ref;
+  } else {
+    qContainer.innerHTML = `<div class="empty-state">This chapter doesn't have prepared content yet.<br><br>Open Claude and say:<br><strong style="color:var(--gold);">"Prepare ${chapter} for my Bible study companion"</strong><br><br>Then paste the JSON in Settings.</div>`;
+    document.getElementById("reflectionPrompt").textContent = "What stood out to you in this chapter?";
+    document.getElementById("prayerFocus").textContent = "Open prayer";
+    document.getElementById("prayerBody").textContent = "Pray over the themes that stood out to you in today's reading.";
+    document.getElementById("guidedPrayer").textContent = "Father, speak to me through Your Word today. Open my heart to what You want to teach me. Amen.";
+    document.getElementById("verseText").textContent = "—";
+    document.getElementById("verseRef").textContent = "";
+  }
+
+  // Streak display
+  const streakDisp = document.getElementById("streakDisplay");
+  if (streak > 0) {
+    streakDisp.innerHTML = `Current streak: <strong>${streak} ${streak === 1 ? 'day' : 'days'}</strong>${state.bestStreak > streak ? ` · Best: ${state.bestStreak}` : ''}`;
+  } else {
+    streakDisp.textContent = "";
+  }
+
+  // Next up
+  const nextIdx = state.currentChapterIndex + 1;
+  if (nextIdx < ALL_CHAPTERS.length) {
+    const next = ALL_CHAPTERS[nextIdx];
+    document.getElementById("nextUp").textContent = `Next up: ${next}`;
+  }
+
+  // Continue Later button visibility
+  document.getElementById("continueLaterBtn").style.display = "block";
+
+  attachQuizListeners();
+}
+
+function attachQuizListeners() {
+  document.querySelectorAll(".quiz-answer").forEach(textarea => {
+    textarea.addEventListener("input", () => {
+      const idx = textarea.dataset.idx;
+      const meets = textarea.value.trim().length >= 10;
+      const status = document.getElementById(`revealStatus-${idx}`);
+      status.classList.toggle("ready", meets);
+      status.textContent = meets ? '✓ Ready to compare' : 'Type at least a sentence to unlock';
+      const btn = document.querySelector(`.reveal-btn[data-idx="${idx}"]`);
+      btn.disabled = !meets;
+    });
+  });
+  document.querySelectorAll(".reveal-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (btn.disabled) return;
+      const idx = parseInt(btn.dataset.idx);
+      const state = loadState();
+      const chapter = ALL_CHAPTERS[state.currentChapterIndex];
+      if (!state.revealedAnswers[chapter]) state.revealedAnswers[chapter] = [];
+      const arr = state.revealedAnswers[chapter];
+      const sugg = document.getElementById(`suggested-${idx}`);
+      if (arr.includes(idx)) {
+        state.revealedAnswers[chapter] = arr.filter(i => i !== idx);
+        sugg.classList.remove("visible");
+        btn.textContent = "Show suggested";
+      } else {
+        arr.push(idx);
+        sugg.classList.add("visible");
+        btn.textContent = "Hide";
+      }
+      saveState(state);
+    });
+  });
+}
+
+// ============================================================
+// AUTO-SAVE
+// ============================================================
+let saveTimer;
+document.addEventListener("input", e => {
+  if (e.target.matches(".quiz-answer, #reflectionAnswer, #prayerJournal")) {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      const state = loadState();
+      const chapter = ALL_CHAPTERS[state.currentChapterIndex];
+      if (!state.inProgress[chapter]) state.inProgress[chapter] = { quiz: {}, reflection: "", prayer: "", videoTimestamp: "" };
+      const ip = state.inProgress[chapter];
+
+      if (e.target.classList.contains("quiz-answer")) {
+        ip.quiz[e.target.dataset.idx] = e.target.value;
+      } else if (e.target.id === "reflectionAnswer") {
+        ip.reflection = e.target.value;
+      } else if (e.target.id === "prayerJournal") {
+        ip.prayer = e.target.value;
+      }
+      saveState(state);
+    }, 400);
+  }
+});
+
+// ============================================================
+// TIMESTAMP SAVE
+// ============================================================
+document.getElementById("saveTimestamp").addEventListener("click", () => {
+  const state = loadState();
+  const chapter = ALL_CHAPTERS[state.currentChapterIndex];
+  const val = document.getElementById("timestampInput").value.trim();
+  if (!state.inProgress[chapter]) state.inProgress[chapter] = { quiz: {}, reflection: "", prayer: "", videoTimestamp: "" };
+  state.inProgress[chapter].videoTimestamp = val;
+  saveState(state);
+  document.getElementById("timestampCard").classList.toggle("has-mark", !!val);
+  showToast(val ? `Saved at ${val}` : "Timestamp cleared");
+});
+
+// ============================================================
+// GUIDED PRAYER TOGGLE
+// ============================================================
+document.getElementById("guidedToggle").addEventListener("click", () => {
+  const gp = document.getElementById("guidedPrayer");
+  const t = document.getElementById("guidedToggle");
+  if (gp.style.display === "none") {
+    gp.style.display = "block";
+    t.textContent = "Hide guided prayer";
+  } else {
+    gp.style.display = "none";
+    t.textContent = "Show a guided prayer to begin";
+  }
+});
+
+// ============================================================
+// MARK COMPLETE
+// ============================================================
+document.getElementById("markCompleteBtn").addEventListener("click", () => {
+  const state = loadState();
+  const chapter = ALL_CHAPTERS[state.currentChapterIndex];
+  const today = todayString();
+
+  // Move in-progress data into completed
+  const ip = state.inProgress[chapter] || { quiz: {}, reflection: "", prayer: "", videoTimestamp: "" };
+  state.completedChapters[chapter] = {
+    completedDate: today,
+    quiz: ip.quiz,
+    reflection: ip.reflection,
+    prayer: ip.prayer,
+    videoTimestamp: ip.videoTimestamp
+  };
+  delete state.inProgress[chapter];
+
+  // Streak logic with grace
+  if (!state.completedDates.includes(today)) state.completedDates.push(today);
+  if (state.lastCompletedDate) {
+    const last = new Date(state.lastCompletedDate);
+    const now = new Date(today);
+    const diff = Math.round((now - last) / 86400000);
+    if (diff === 1) state.streak += 1;
+    else if (diff === 2) state.streak += 1; // grace day
+    else if (diff === 0) {} // same day, no change
+    else state.streak = 1;
+  } else {
+    state.streak = 1;
+  }
+  state.bestStreak = Math.max(state.bestStreak || 0, state.streak);
+  state.lastCompletedDate = today;
+
+  // Advance
+  if (state.currentChapterIndex + 1 < ALL_CHAPTERS.length) state.currentChapterIndex++;
+
+  saveState(state);
+  showToast(`${chapter} complete · ${state.streak}-day streak`, 2800);
+  setTimeout(render, 700);
+});
+
+// ============================================================
+// CONTINUE LATER (saves but doesn't mark complete)
+// ============================================================
+document.getElementById("continueLaterBtn").addEventListener("click", () => {
+  showToast("Saved. Pick up here tomorrow.", 2200);
+});
+
+// ============================================================
+// HISTORY VIEW
+// ============================================================
+function renderHistory() {
+  const state = loadState();
+  const list = document.getElementById("historyList");
+  const completed = Object.entries(state.completedChapters)
+    .sort((a,b) => new Date(b[1].completedDate) - new Date(a[1].completedDate));
+
+  if (completed.length === 0) {
+    list.innerHTML = '<div class="empty-state">No completed chapters yet.<br>Your journey starts today.</div>';
+    return;
+  }
+
+  list.innerHTML = completed.map(([chap, entry]) => {
+    const date = new Date(entry.completedDate).toLocaleDateString("en-GB", {day:"numeric",month:"short",year:"numeric"});
+    const reflection = (entry.reflection || "").trim();
+    const snippet = reflection.length > 0 ?
+      `<div class="history-snippet">${reflection.length > 140 ? reflection.slice(0,140) + '…' : reflection}</div>` : '';
+    return `
+      <div class="history-item" data-chapter="${chap}">
+        <div class="history-chapter serif">${chap}</div>
+        <div class="history-date">${date}</div>
+        ${snippet}
+      </div>
+    `;
+  }).join("");
+
+  list.querySelectorAll(".history-item").forEach(item => {
+    item.addEventListener("click", () => showHistoryDetail(item.dataset.chapter));
+  });
+}
+
+function showHistoryDetail(chapter) {
+  const state = loadState();
+  const entry = state.completedChapters[chapter];
+  const data = CHAPTER_DATA[chapter];
+  if (!entry || !data) return;
+
+  const list = document.getElementById("historyList");
+  const date = new Date(entry.completedDate).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+
+  const quizHtml = data.quiz.map((q, i) => `
+    <div style="margin-bottom:14px;">
+      <div style="font-style:italic;color:var(--gold);font-size:13px;font-family:'Cormorant Garamond',serif;">Q${i+1}</div>
+      <div style="font-size:14px;margin-bottom:6px;">${q.q}</div>
+      <div style="background:#fff;padding:10px;border-radius:3px;border-left:2px solid var(--rule);font-size:14px;color:var(--ink-soft);font-style:italic;">${entry.quiz[i] || '<span style="color:var(--muted);">(left blank)</span>'}</div>
+    </div>
+  `).join("");
+
+  list.innerHTML = `
+    <button class="btn btn-outline" id="backToHistory" style="width:auto;padding:8px 16px;margin-bottom:14px;">← Back to history</button>
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num serif">·</span>
+        <div>
+          <h3 class="section-title" style="margin:0;">${chapter}</h3>
+          <div style="font-size:12px;color:var(--muted);">Completed ${date}</div>
+        </div>
+      </div>
+      <h4 class="serif" style="font-size:16px;color:var(--gold);margin:14px 0 8px;">Your Answers</h4>
+      ${quizHtml}
+      <h4 class="serif" style="font-size:16px;color:var(--gold);margin:18px 0 8px;">Reflection</h4>
+      <div style="background:#fff;padding:12px;border-radius:3px;font-style:italic;color:var(--ink-soft);font-family:'Cormorant Garamond',serif;font-size:16px;">${entry.reflection || '(blank)'}</div>
+      <h4 class="serif" style="font-size:16px;color:var(--gold);margin:18px 0 8px;">Prayer Journal</h4>
+      <div style="background:#fff;padding:12px;border-radius:3px;font-style:italic;color:var(--ink-soft);font-family:'Cormorant Garamond',serif;font-size:16px;">${entry.prayer || '(blank)'}</div>
+    </div>
+  `;
+  document.getElementById("backToHistory").addEventListener("click", renderHistory);
+}
+
+// ============================================================
+// SETTINGS
+// ============================================================
+function renderSettings() {
+  const state = loadState();
+  const chapter = ALL_CHAPTERS[state.currentChapterIndex];
+  document.getElementById("currentChapterDisplay").textContent = chapter;
+  document.getElementById("completedCountDisplay").textContent =
+    `${Object.keys(state.completedChapters).length} of ${ALL_CHAPTERS.length}`;
+  const streak = calcStreak(state);
+  document.getElementById("streakSettingsDisplay").textContent =
+    `${streak} ${streak === 1 ? 'day' : 'days'}${state.bestStreak ? ` (best: ${state.bestStreak})` : ''}`;
+
+  const userContent = Object.keys(CHAPTER_DATA).filter(k => !DEFAULT_CHAPTER_DATA[k]);
+  document.getElementById("contentStatus").textContent =
+    `Loaded: ${Object.keys(CHAPTER_DATA).length} chapters (${userContent.length} added by you)`;
+}
+
+document.getElementById("changeChapterBtn").addEventListener("click", () => {
+  const input = prompt("Change current chapter to (e.g., 'Genesis 8'):");
+  if (!input) return;
+  const idx = ALL_CHAPTERS.indexOf(input.trim());
+  if (idx === -1) { showToast("Chapter not recognized"); return; }
+  const state = loadState();
+  state.currentChapterIndex = idx;
+  saveState(state);
+  showToast(`Moved to ${input.trim()}`);
+  renderSettings();
+  render();
+});
+
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const state = loadState();
+  let text = "BIBLE STUDY NOTES\n=================\n\n";
+  Object.entries(state.completedChapters)
+    .sort((a,b) => new Date(a[1].completedDate) - new Date(b[1].completedDate))
+    .forEach(([chap, entry]) => {
+      const data = CHAPTER_DATA[chap];
+      text += `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n${chap}\n${new Date(entry.completedDate).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
+      if (data) {
+        text += "QUIZ:\n";
+        data.quiz.forEach((q,i) => {
+          text += `\nQ${i+1}: ${q.q}\nMy answer: ${entry.quiz[i] || '(blank)'}\n`;
+        });
+        text += `\nREFLECTION:\n${data.reflection}\nMy reflection: ${entry.reflection || '(blank)'}\n`;
+        text += `\nPRAYER FOCUS: ${data.prayer.focus}\nMy prayer journal: ${entry.prayer || '(blank)'}\n`;
+        text += `\nVERSE: "${data.verse.text}" — ${data.verse.ref}\n\n`;
+      }
+    });
+  const blob = new Blob([text], {type:"text/plain"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `bible-study-notes-${todayString()}.txt`;
+  a.click();
+  showToast("Notes exported");
+});
+
+document.getElementById("exportJsonBtn").addEventListener("click", () => {
+  const state = loadState();
+  const userContent = {};
+  Object.keys(CHAPTER_DATA).forEach(k => { if (!DEFAULT_CHAPTER_DATA[k]) userContent[k] = CHAPTER_DATA[k]; });
+  const backup = { state, userContent, exportedAt: new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `bible-study-backup-${todayString()}.json`;
+  a.click();
+  showToast("Full backup exported");
+});
+
+document.getElementById("importFile").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const backup = JSON.parse(ev.target.result);
+      if (backup.state) saveState(backup.state);
+      if (backup.userContent) {
+        localStorage.setItem(CONTENT_KEY, JSON.stringify(backup.userContent));
+        CHAPTER_DATA = loadContent();
+      }
+      showToast("Backup restored");
+      setTimeout(() => location.reload(), 800);
+    } catch(err) {
+      showToast("Could not read backup file");
+    }
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById("applyJsonBtn").addEventListener("click", () => {
+  const raw = document.getElementById("jsonImport").value.trim();
+  if (!raw) { showToast("Paste JSON first"); return; }
+  try {
+    const parsed = JSON.parse(raw);
+    let added = 0;
+    Object.keys(parsed).forEach(key => {
+      if (ALL_CHAPTERS.includes(key)) {
+        CHAPTER_DATA[key] = parsed[key];
+        added++;
+      }
+    });
+    saveContent(CHAPTER_DATA);
+    document.getElementById("jsonImport").value = "";
+    showToast(`Added ${added} chapter${added === 1 ? '' : 's'}`);
+    renderSettings();
+  } catch(e) {
+    showToast("JSON not valid — check format");
+  }
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (!confirm("This will erase all your notes, progress, and added content. Continue?")) return;
+  if (!confirm("Really? This cannot be undone.")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(CONTENT_KEY);
+  location.reload();
+});
+
+// ============================================================
+// INIT
+// ============================================================
+render();
+</script>
+</body>
+</html>
